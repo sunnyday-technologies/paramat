@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-sdt-theme="dark" data-sdt-bg="consensus">
 <head>
+<link rel="canonical" href="https://paramat3d.com/outcomes">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ParaMat private print outcomes</title>
@@ -12,32 +13,37 @@ header{background:var(--navy);color:#fff;border-bottom:4px solid var(--green)}na
 nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}nav a{color:#fff}nav a:first-child{font-size:20px;font-weight:800;text-decoration:none;margin-right:auto}
 main{background:#fff;margin-top:28px;margin-bottom:28px;border:1px solid var(--line);border-radius:14px;padding:clamp(22px,5vw,48px)}
 h1{font-size:clamp(30px,6vw,50px);line-height:1.06;margin:.1em 0 .35em}h2{margin-top:2em}.lead{font-size:19px;color:var(--muted);max-width:760px}
-.notice{border-left:5px solid var(--green);background:#f4fae8;padding:14px 18px;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.notice{border-left:5px solid var(--green);background:#f4fae8;padding:14px 18px;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
 label{display:block;font-size:13px;font-weight:700;color:var(--muted)}input,select,textarea,button{width:100%;font:inherit;margin-top:5px;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
 textarea{min-height:86px;resize:vertical}button{cursor:pointer;font-weight:750}.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.danger{color:var(--bad)}
 .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}.status{min-height:26px;color:var(--muted);margin-top:12px}
 table{width:100%;border-collapse:collapse;display:block;overflow:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--muted)}
 .empty{padding:16px;color:var(--muted);border:1px dashed var(--line);border-radius:8px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}a{color:#075f8f}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+input,select,textarea,button{font-size:1rem;min-height:44px;min-width:0}
+label,.grid>*{min-width:0}.status,footer{overflow-wrap:anywhere}
+@media(max-width:420px){main{padding:16px}nav,footer{padding:14px}}
 </style>
-</head>
+<link rel="stylesheet" href="https://paramat3d.com/assets/sdt/sdt-dark.css">
+<script src="https://paramat3d.com/assets/sdt/sdt-bg.js" defer></script>
+<style>#import{width:100%;max-width:100%;box-sizing:border-box;min-height:44px}#import::file-selector-button{min-height:36px}</style></head>
 <body>
-<header><nav aria-label="Site"><a href="/">ParaMat</a><a href="/agents">Agents</a><a href="/stats">Stats</a><a href="/legal">Legal</a></nav></header>
+<header><nav aria-label="Site"><a href="https://paramat3d.com/">ParaMat</a><a href="https://paramat3d.com/agents">Agents</a><a href="https://paramat3d.com/stats">Stats</a><a href="https://paramat3d.com/legal">Legal</a></nav></header>
 <main>
 <h1>Private print outcome receipts</h1>
 <p class="lead">Record what was actually printed, on which equipment, with which settings, and what happened. Receipts stay in this browser unless you explicitly export or validate them.</p>
-<div class="notice"><strong>Private by default.</strong> Saving does not contact ParaMat. Use opaque spool, printer, and job references—never customer names, email addresses, or confidential part names.</div>
+<div class="notice"><strong>Private by default.</strong> Saving is local. Online validation sends the entire form, including notes, to ParaMat after confirmation. It checks structure only. Use opaque spool, printer, and job references—never customer names, email addresses, or confidential part names.</div>
 
 <form id="receipt">
 <h2>Material and equipment</h2>
 <div class="grid">
-<label>Brand<input id="brand" required maxlength="120" autocomplete="organization"></label>
+<label>Brand<input id="brand" required maxlength="120" autocomplete="off"></label>
 <label>Product<input id="product" required maxlength="180"></label>
-<label>Material family<input id="family" required maxlength="40" placeholder="PLA, PETG, ABS…"></label>
+<label>Material family<input id="family" required minlength="2" maxlength="40" placeholder="PLA, PETG, ABS…"></label>
 <label>Spool reference<input id="spool" maxlength="120" placeholder="local-spool-042"></label>
 <label>Printer model<input id="printer" required maxlength="180"></label>
 <label>Printer reference<input id="printerRef" maxlength="120" placeholder="local-printer-a"></label>
-<label>Nozzle diameter mm<input id="diameter" required type="number" min="0.1" max="5" step="0.05" value="0.4"></label>
+<label>Nozzle diameter mm<input id="diameter" required type="number" min="0.1" max="5" step="0.05" placeholder="Enter installed size"></label>
 <label>Nozzle material<input id="nozzleMaterial" maxlength="60" placeholder="brass, hardened steel…"></label>
 </div>
 
@@ -58,52 +64,57 @@ table{width:100%;border-collapse:collapse;display:block;overflow:auto}th,td{text
 <h2>Variability controls <span style="font-size:.7em;color:var(--muted)">(optional, high value)</span></h2>
 <div class="grid">
 <label>Filament moisture state<select id="moistureState"><option value="unknown">Unknown</option><option value="dried">Dried</option><option value="ambient_conditioned">Ambient conditioned</option><option value="controlled_rh">Controlled RH</option><option value="saturated">Saturated</option><option value="measured">Measured moisture</option></select></label>
-<label>Drying temperature Â°C<input id="dryTemp" type="number" min="0" max="200" step="1"></label>
+<label>Drying temperature °C<input id="dryTemp" type="number" min="0" max="200" step="1"></label>
 <label>Drying duration hours<input id="dryHours" type="number" min="0" max="1000" step="0.1"></label>
+<label>Hours since drying<input id="sinceDrying" type="number" min="0" max="10000" step="0.1"></label>
 <label>Conditioning RH %<input id="conditioningRh" type="number" min="0" max="100" step="0.1"></label>
 <label>Conditioning duration hours<input id="conditioningHours" type="number" min="0" max="10000" step="0.1"></label>
 <label>Measured filament moisture %<input id="measuredMoisture" type="number" min="0" max="100" step="0.001"></label>
+<label>Moisture measurement method<input id="moistureMethod" maxlength="160" placeholder="Instrument and method, if known"></label>
 <label>Build orientation<select id="orientation"><option value="unknown">Unknown</option><option value="flat">Flat</option><option value="on_edge">On edge</option><option value="upright">Upright / Z</option><option value="mixed">Mixed</option></select></label>
 <label>Parts on plate<input id="plateCount" type="number" min="1" max="1000" step="1"></label>
 <label>Plate position<input id="platePosition" maxlength="120" placeholder="front-left, x=40 y=60"></label>
 <label>Interlayer time seconds<input id="interlayerTime" type="number" min="0" max="100000" step="0.1"></label>
-<label>Measured actual nozzle Â°C<input id="actualNozzle" type="number" min="0" max="500" step="0.1"></label>
-<label>Measured actual speed mm/s<input id="actualSpeed" type="number" min="0" max="2000" step="0.1"></label>
+<label>Measured nozzle sensor reading °C<input id="actualNozzle" type="number" min="0" max="500" step="0.1"></label>
+<label>Measured print speed mm/s<input id="actualSpeed" type="number" min="0" max="2000" step="0.1"></label>
 <label>Specimen standard<input id="specimenStandard" maxlength="120" placeholder="ASTM D638 Type I"></label>
 <label>Measured specimen thickness mm<input id="specimenThickness" type="number" min="0.001" max="1000" step="0.001"></label>
 <label>Ambient RH during print %<input id="ambientRh" type="number" min="0" max="100" step="0.1"></label>
 </div>
-<p style="color:var(--muted);font-size:13px">Only record measured or known values. Ambient RH is useful context but does not substitute for a measured or controlled filament-moisture state.</p>
+<p style="color:var(--muted);font-size:13px">Leave missing measurements blank. Keep commanded values in the settings section. A nozzle sensor reading may differ from the melt temperature. Ambient RH is useful context but does not substitute for a measured or controlled filament-moisture state.</p>
 
 <h2>Observed result</h2>
+<p>Record the print outcome here. Keep measured loads, gauge dimensions, wall count and infill with the original test report. Use the same job reference to link them.</p>
 <div class="grid">
-<label>Result<select id="result" required><option value="success">Success</option><option value="partial">Partial</option><option value="failure">Failure</option><option value="aborted">Aborted</option></select></label>
+<label>Result<select id="result" required><option value="">Choose the observed result</option><option value="success">Success</option><option value="partial">Partial</option><option value="failure">Failure</option><option value="aborted">Aborted</option></select></label>
 <label>Rating<select id="rating"><option value="">Not rated</option><option value="5">5 — excellent</option><option value="4">4 — good</option><option value="3">3 — usable</option><option value="2">2 — poor</option><option value="1">1 — failed</option></select></label>
 <label>Failure classes<input id="failures" maxlength="600" placeholder="warping, stringing (comma separated)"></label>
-<label>Preflight decision<select id="preflight"><option value="not_run">Not run</option><option value="compatible">Compatible</option><option value="warning">Warning</option><option value="insufficient_evidence">Insufficient evidence</option><option value="blocked_by_policy">Blocked by policy</option></select></label>
-<label>Recommendation source<select id="source"><option value="paramat">ParaMat</option><option value="manufacturer">Manufacturer</option><option value="slicer">Slicer</option><option value="operator">Operator</option><option value="other">Other</option></select></label>
-<label>Local retention days<input id="retention" type="number" min="0" max="3650" step="1" placeholder="blank = keep until deleted"></label>
+<label>Preflight decision<select id="preflight" required><option value="">Choose the decision</option><option value="not_run">Not run</option><option value="compatible">Compatible</option><option value="warning">Warning</option><option value="insufficient_evidence">Insufficient evidence</option><option value="blocked_by_policy">Blocked by policy</option></select></label>
+<label>Recommendation source<select id="source" required><option value="">Choose the source</option><option value="paramat">ParaMat</option><option value="manufacturer">Manufacturer</option><option value="slicer">Slicer</option><option value="operator">Operator</option><option value="other">Other</option></select></label>
+<label>Local retention days<input id="retention" type="number" min="1" max="3650" step="1" placeholder="blank = keep until deleted"></label>
 </div>
 <label style="margin-top:14px">Outcome notes<textarea id="notes" maxlength="2000" placeholder="What succeeded or failed?"></textarea></label>
 <label style="margin-top:14px">Operator correction<textarea id="correction" maxlength="2000" placeholder="What did you change from the starting recommendation?"></textarea></label>
 
 <div class="actions">
 <button class="primary" type="submit">Save privately</button>
-<button id="validate" type="button">Validate without retaining</button>
+<button id="validate" type="button">Validate online</button>
 <button id="reset" type="reset">Clear form</button>
 </div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 </form>
 
 <h2>Receipts stored in this browser</h2>
+<p>Storage is shared by anyone using this browser profile. Expired records are removed when this page reopens or refreshes its list. Leaving retention blank keeps the record until deletion. Earlier zero-day entries are preserved until deletion.</p>
 <div class="actions">
 <button id="export" type="button">Export JSON</button>
-<label style="margin:0"><span style="position:absolute;left:-9999px">Import JSON</span><input id="import" type="file" accept="application/json" style="margin:0"></label>
+<label style="margin:0;grid-column:1/-1;min-width:0;max-width:100%"><span>Import JSON</span><input id="import" type="file" accept="application/json" style="margin:0"></label>
 <button id="deleteAll" class="danger" type="button">Delete all local receipts</button>
 </div>
+<button id="recover" type="button" hidden>Download untouched local data for recovery</button>
 <div id="history" style="margin-top:14px"></div>
 </main>
-<footer>ParaMat by Sunnyday Technologies · <a href="/outcome-receipt.schema.json">receipt schema</a> · <a href="mailto:paramat3d@sunn3d.com">paramat3d@sunn3d.com</a></footer>
+<footer>ParaMat by Sunnyday Technologies · <a href="https://paramat3d.com/outcome-receipt.schema.json">receipt schema</a> · <a href="https://cemforge.ai/supplier-portal/contact/?team=paramat">Contact the team</a></footer>
 <script>
 (() => {
   "use strict";
@@ -112,8 +123,96 @@ table{width:100%;border-collapse:collapse;display:block;overflow:auto}th,td{text
   const text = id => $(id).value.trim();
   const number = id => $(id).value === "" ? null : Number($(id).value);
   const esc = value => String(value ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const load = () => { try { const value=JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(value)?value:[]; } catch { return []; } };
-  const save = value => localStorage.setItem(KEY, JSON.stringify(value));
+// BEGIN receipt-v1 rules. Mirrored in HTML and the Worker, checked against the published schema.
+const receiptRules = {"type":"object","additionalProperties":false,"required":["schema_version","recorded_at","material","printer","job","settings_used","result","privacy"],"properties":{"schema_version":{"const":"1.0.0"},"receipt_id":{"type":"string","minLength":1,"maxLength":160},"recorded_at":{"type":"string","format":"date-time"},"material":{"type":"object","additionalProperties":false,"required":["brand","product","family"],"properties":{"brand":{"type":"string","minLength":1,"maxLength":120},"product":{"type":"string","minLength":1,"maxLength":180},"family":{"type":"string","minLength":2,"maxLength":40},"spool_ref":{"type":"string","maxLength":120},"catalog_revision":{"type":"string","maxLength":120}}},"printer":{"type":"object","additionalProperties":false,"required":["model","nozzle_diameter_mm"],"properties":{"model":{"type":"string","minLength":1,"maxLength":180},"printer_ref":{"type":"string","maxLength":120},"nozzle_diameter_mm":{"type":"number","exclusiveMinimum":0,"maximum":5},"nozzle_material":{"type":"string","maxLength":60},"enclosed":{"type":"boolean"}}},"job":{"type":"object","additionalProperties":false,"required":["slicer"],"properties":{"job_ref":{"type":"string","maxLength":160},"slicer":{"type":"string","minLength":1,"maxLength":120},"slicer_version":{"type":"string","maxLength":80},"profile_ref":{"type":"string","maxLength":160},"geometry_class":{"type":"string","maxLength":120},"estimated_material_g":{"type":"number","minimum":0,"maximum":100000}}},"settings_used":{"type":"object","additionalProperties":false,"required":["nozzle_c","bed_c"],"properties":{"nozzle_c":{"type":"number","minimum":0,"maximum":500},"bed_c":{"type":"number","minimum":0,"maximum":250},"chamber_c":{"type":["number","null"],"minimum":0,"maximum":250},"layer_height_mm":{"type":["number","null"],"exclusiveMinimum":0,"maximum":5},"print_speed_mm_s":{"type":["number","null"],"minimum":0,"maximum":2000},"flow_ratio":{"type":["number","null"],"minimum":0.5,"maximum":1.5},"fan_pct":{"type":["number","null"],"minimum":0,"maximum":100},"max_volumetric_speed_mm3s":{"type":["number","null"],"minimum":0,"maximum":100},"retraction_length_mm":{"type":["number","null"],"minimum":0,"maximum":20},"pressure_advance":{"type":["number","null"],"minimum":0,"maximum":2}}},"result":{"type":"object","additionalProperties":false,"required":["status"],"properties":{"status":{"type":"string","enum":["success","partial","failure","aborted"]},"rating":{"type":["integer","null"],"minimum":1,"maximum":5},"failure_classes":{"type":"array","uniqueItems":true,"maxItems":12,"items":{"type":"string","minLength":1,"maxLength":80}},"notes":{"type":"string","maxLength":2000}}},"operator_correction":{"type":["object","null"],"additionalProperties":false,"properties":{"summary":{"type":"string","maxLength":2000},"changed_fields":{"type":"array","uniqueItems":true,"maxItems":24,"items":{"type":"string","minLength":1,"maxLength":120}}}},"provenance":{"type":["object","null"],"additionalProperties":false,"properties":{"recommendation_source":{"type":"string","enum":["paramat","manufacturer","slicer","operator","other"]},"preflight_decision":{"type":"string","enum":["compatible","warning","insufficient_evidence","blocked_by_policy","not_run"]},"evidence_revision":{"type":"string","maxLength":120}}},"privacy":{"type":"object","additionalProperties":false,"required":["share_scope","consent_to_share"],"properties":{"share_scope":{"type":"string","enum":["private","anonymous_aggregate","explicit_research_release"]},"consent_to_share":{"type":"boolean"},"retention_days":{"type":["integer","null"],"minimum":0,"maximum":3650}}},"material_condition":{"type":["object","null"],"additionalProperties":false,"properties":{"moisture_state":{"type":"string","enum":["unknown","dried","ambient_conditioned","controlled_rh","saturated","measured"]},"drying_temp_c":{"type":["number","null"],"minimum":0,"maximum":200},"drying_duration_h":{"type":["number","null"],"minimum":0,"maximum":1000},"conditioning_rh_pct":{"type":["number","null"],"minimum":0,"maximum":100},"conditioning_duration_h":{"type":["number","null"],"minimum":0,"maximum":10000},"measured_moisture_pct":{"type":["number","null"],"minimum":0,"maximum":100},"measurement_method":{"type":["string","null"],"maxLength":160},"time_since_drying_h":{"type":["number","null"],"minimum":0,"maximum":10000}}},"process_context":{"type":["object","null"],"additionalProperties":false,"properties":{"build_orientation":{"type":["string","null"],"enum":["flat","on_edge","upright","mixed","unknown",null]},"plate_part_count":{"type":["integer","null"],"minimum":1,"maximum":1000},"plate_position":{"type":["string","null"],"maxLength":120},"interlayer_time_s":{"type":["number","null"],"minimum":0,"maximum":100000},"actual_nozzle_c":{"type":["number","null"],"minimum":0,"maximum":500},"actual_print_speed_mm_s":{"type":["number","null"],"minimum":0,"maximum":2000},"specimen_standard":{"type":["string","null"],"maxLength":120},"specimen_thickness_mm":{"type":["number","null"],"exclusiveMinimum":0,"maximum":1000},"ambient_rh_pct":{"type":["number","null"],"minimum":0,"maximum":100}}}}};
+function checkReceipt(value, add) {
+  // Only the keywords used in the v1 receipt. Any schema change needs a matching test update.
+  function inspect(v, r, path) {
+    const error = (code, message) => add(path || "$", code, message);
+    if (Object.hasOwn(r, "const")) {
+      if (v !== r.const) error("const", "Unsupported version");
+      return;
+    }
+    const kind = v === null ? "null" : Array.isArray(v) ? "array" : typeof v;
+    if (r.type) {
+      const types = [r.type].flat();
+      if (!types.includes(kind) && !(types.includes("integer") && Number.isInteger(v))) {
+        return error("type", "Unexpected value type");
+      }
+    }
+    if (r.enum && !r.enum.includes(v)) error("enum", "Unsupported selection");
+    if (v === null) return;
+    if (r.properties) {
+      for (const key of r.required || []) {
+        if (!Object.hasOwn(v,key)) add(path ? path+"."+key : key, "required", "Missing field");
+      }
+      for (const key of Object.keys(v)) {
+        const next = path ? path+"."+key : key;
+        if (Object.hasOwn(r.properties,key)) inspect(v[key],r.properties[key],next);
+        else if (r.additionalProperties === false) add(path || "$","additionalProperties","Unexpected field");
+      }
+    }
+    if (kind === "number" && (!Number.isFinite(v) || v < r.minimum || v > r.maximum || v <= r.exclusiveMinimum)) {
+      error("bounds", "Outside the allowed range");
+    }
+    if (kind === "string") {
+      const n = [...v].length;
+      if (n > r.maxLength || n < r.minLength || (r.minLength && !v.trim())) error("length", "Check field length");
+      if (r.format === "date-time" && (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(v)
+          || !Number.isFinite(Date.parse(v)) || new Date(v).toISOString().slice(0,19) !== v.slice(0,19))) {
+        error("format", "Use a valid UTC timestamp");
+      }
+    }
+    if (kind === "array") {
+      if (v.length > r.maxItems) return error("maxItems", "Too many entries");
+      if (r.uniqueItems && new Set(v).size !== v.length) error("uniqueItems", "Duplicate entries");
+      v.forEach((entry,i) => inspect(entry,r.items,path+"["+i+"]"));
+    }
+  }
+  inspect(value,receiptRules,"");
+  if (value?.privacy?.share_scope !== "private" && value?.privacy?.consent_to_share !== true) {
+    add("privacy.consent_to_share","consent","Non-private sharing requires explicit consent");
+  }
+  if (value?.material_condition?.moisture_state === "measured" && value.material_condition.measured_moisture_pct == null) {
+    add("material_condition.measured_moisture_pct","required","Enter the measurement or change the moisture state");
+  }
+}
+// END receipt-v1 rules
+  function normalizeReceipt(record) {
+    // Legacy browser exports used null for these six absent string fields.
+    for (const [group,key] of [["material","spool_ref"],["printer","printer_ref"],["printer","nozzle_material"],
+                               ["job","slicer_version"],["job","profile_ref"],["job","job_ref"]]) {
+      if (record?.[group]?.[key] === null) delete record[group][key];
+    }
+    const errors = [];
+    checkReceipt(record,(path,code,message)=>errors.push(path+" — "+message));
+    if (errors.length) throw new Error(errors[0]);
+    return record;
+  }
+  function load() {
+    const raw = localStorage.getItem(KEY);
+    if (raw === null) return [];
+    const rows = JSON.parse(raw);
+    if (!Array.isArray(rows)) throw new Error();
+    return rows.map(normalizeReceipt);
+  }
+  function save(rows) {
+    // Never truncate existing receipts to admit new ones.
+    if (rows.length > 5000) throw new Error();
+    localStorage.setItem(KEY,JSON.stringify(rows));
+  }
+  function storageError() {
+    $("recover").hidden=false;
+    status("Cannot read or update local storage. The data may need recovery, or storage may be blocked or full. No successful save was confirmed.");
+  }
+  function checkedForm() {
+    if (!$("receipt").reportValidity()) return null;
+    try { return normalizeReceipt(currentReceipt()); }
+    catch (error) {
+      status("Check the form. "+error.message);
+      return null;
+    }
+  }
   const status = message => $("status").textContent = message;
   const uuid = () => crypto.randomUUID();
   const optional = value => value == null || value === "" ? null : value;
@@ -128,23 +227,23 @@ table{width:100%;border-collapse:collapse;display:block;overflow:auto}th,td{text
   }
 
   function currentReceipt() {
-    const failureClasses = text("failures").split(",").map(value=>value.trim()).filter(Boolean).slice(0,12);
+    const failureClasses = text("failures").split(",").map(value=>value.trim()).filter(Boolean);
     const correction = text("correction");
-    return {
+    const record = {
       schema_version: "1.0.0",
       receipt_id: "local-" + uuid(),
       recorded_at: new Date().toISOString(),
       material: {
         brand: text("brand"), product: text("product"), family: text("family"),
-        spool_ref: optional(text("spool")), catalog_revision: "operator-recorded"
+        spool_ref: text("spool") || undefined, catalog_revision: "operator-recorded"
       },
       printer: {
-        model: text("printer"), printer_ref: optional(text("printerRef")),
-        nozzle_diameter_mm: number("diameter"), nozzle_material: optional(text("nozzleMaterial"))
+        model: text("printer"), printer_ref: text("printerRef") || undefined,
+        nozzle_diameter_mm: number("diameter"), nozzle_material: text("nozzleMaterial") || undefined
       },
       job: {
-        job_ref: optional(text("job")), slicer: text("slicer"),
-        slicer_version: optional(text("slicerVersion")), profile_ref: optional(text("profile"))
+        job_ref: text("job") || undefined, slicer: text("slicer"),
+        slicer_version: text("slicerVersion") || undefined, profile_ref: text("profile") || undefined
       },
       settings_used: {
         nozzle_c: number("nozzleC"), bed_c: number("bedC"),
@@ -158,8 +257,8 @@ table{width:100%;border-collapse:collapse;display:block;overflow:auto}th,td{text
         conditioning_rh_pct: number("conditioningRh"),
         conditioning_duration_h: number("conditioningHours"),
         measured_moisture_pct: number("measuredMoisture"),
-        measurement_method: null,
-        time_since_drying_h: null
+        measurement_method: optional(text("moistureMethod")),
+        time_since_drying_h: number("sinceDrying")
       },
       process_context: {
         build_orientation: $("orientation").value,
@@ -187,47 +286,79 @@ table{width:100%;border-collapse:collapse;display:block;overflow:auto}th,td{text
         retention_days: number("retention")
       }
     };
+    return JSON.parse(JSON.stringify(record));
   }
 
   function render() {
-    const receipts = prune(load());
-    save(receipts);
+    const stored = load();
+    const receipts = prune(stored);
+    if (receipts.length !== stored.length) save(receipts);
     if (!receipts.length) {
       $("history").innerHTML = '<div class="empty">No local receipts yet.</div>';
       return;
     }
-    $("history").innerHTML = `<table><thead><tr><th>Date</th><th>Material</th><th>Printer</th><th>Result</th><th></th></tr></thead><tbody>${receipts.map((r,index)=>`<tr><td>${esc(new Date(r.recorded_at).toLocaleString())}</td><td>${esc(r.material.brand+" "+r.material.product)}</td><td>${esc(r.printer.model)}</td><td>${esc(r.result.status)}</td><td><button data-delete="${index}" class="danger" type="button">Delete</button></td></tr>`).join("")}</tbody></table>`;
+    $("history").innerHTML = `<table tabindex="0" aria-label="Locally stored print receipts"><thead><tr><th>Date</th><th>Material</th><th>Printer</th><th>Result</th><th>Action</th></tr></thead><tbody>${receipts.map((r,index)=>`<tr><td>${esc(new Date(r.recorded_at).toLocaleString())}</td><td>${esc(r.material.brand+" "+r.material.product)}</td><td>${esc(r.printer.model)}</td><td>${esc(r.result.status)}</td><td><button data-delete="${index}" aria-label="Delete receipt ${index+1} for ${esc(r.material.product)}" class="danger" type="button">Delete</button></td></tr>`).join("")}</tbody></table>`;
     document.querySelectorAll("[data-delete]").forEach(button => button.onclick = () => {
-      const next = load(); next.splice(Number(button.dataset.delete),1); save(next); render();
+      if (!confirm("Delete this local receipt?")) return;
+      try {
+        const next = load(), index = Number(button.dataset.delete);
+        if (JSON.stringify(next[index]) !== JSON.stringify(receipts[index])) {
+          status("The receipt list changed. Check it again before deleting.");
+          return render();
+        }
+        next.splice(index,1); save(next); render(); status("Local receipt deleted.");
+      } catch { storageError(); }
     });
   }
 
   $("receipt").addEventListener("submit", event => {
     event.preventDefault();
-    if (!event.currentTarget.reportValidity()) return;
-    const receipts = prune(load());
-    receipts.unshift(currentReceipt());
-    save(receipts);
-    status("Saved only in this browser. Export a backup when the record matters.");
-    render();
+    const record = checkedForm();
+    if (!record) return;
+    try {
+      save([record,...prune(load())]);
+      render();
+      status("Saved only in this browser. Export a backup when the record matters.");
+    } catch { storageError(); }
   });
 
   $("validate").onclick = async () => {
-    if (!$("receipt").reportValidity()) return;
-    status("Validating structure…");
+    const record = checkedForm();
+    if (!record || !confirm("Send the entire form, including notes and identifiers, to mcp.paramat3d.com for a structure check? Omit confidential information.")) return;
+    $("validate").disabled = true;
+    status("Checking the submitted copy…");
     try {
       const response = await fetch("https://mcp.paramat3d.com/v1/outcome/validate", {
-        method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(currentReceipt())
+        method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(record),
+        credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"
       });
       const result = await response.json();
-      status(result.valid ? "Valid. ParaMat did not retain this receipt." : "Needs correction: " + (result.errors||[]).map(e=>e.path+" — "+e.message).join("; "));
+      if (response.ok && result.valid === true && result.retained === false) {
+        status("The submitted copy passed the service checks. The service reports no retention. This does not verify the print.");
+      } else if (response.status === 422 && Array.isArray(result.errors)) {
+        status("Check the submitted copy. "+result.errors.map(e=>e.path+" — "+e.message).join(". "));
+      } else throw new Error();
     } catch {
-      status("Validation service unavailable. Nothing was saved or sent again.");
-    }
+      status("Could not confirm validation. The service may have received this copy. No automatic retry.");
+    } finally { $("validate").disabled = false; }
   };
 
+  $("recover").onclick = () => {
+    if (!confirm("Download all local data as text, including any expired or unrecognized entries? Keep this private.")) return;
+    try {
+      const raw=localStorage.getItem(KEY);
+      if (raw===null) return status("There is no local data to recover.");
+      const url=URL.createObjectURL(new Blob([raw],{type:"text/plain"}));
+      const link=document.createElement("a");
+      link.href=url; link.download="paramat-recovery.txt"; link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      status("Requested a recovery copy. Verify the file before making any changes.");
+    } catch { storageError(); }
+  };
   $("export").onclick = () => {
-    const receipts = prune(load());
+    let receipts;
+    try { receipts = prune(load()); }
+    catch { return storageError(); }
     if (!receipts.length) return status("There are no receipts to export.");
     const blob = new Blob([JSON.stringify({schema:"paramat-outcome-export/v1",exported_at:new Date().toISOString(),receipts},null,2)],{type:"application/json"});
     const url=URL.createObjectURL(blob), link=document.createElement("a");
@@ -240,23 +371,46 @@ table{width:100%;border-collapse:collapse;display:block;overflow:auto}th,td{text
     const file=event.target.files?.[0]; if(!file)return;
     try {
       const data=JSON.parse(await file.text());
-      const incoming=Array.isArray(data)?data:data.receipts;
-      if(!Array.isArray(incoming))throw new Error();
-      save(prune([...incoming,...load()]).slice(0,5000));
-      status("Imported locally. Validate individual receipts before using them for analysis.");
-      render();
-    } catch { status("Import failed: expected a ParaMat receipt array or export."); }
-    event.target.value="";
+      const items=Array.isArray(data)?data:data?.schema==="paramat-outcome-export/v1"?data.receipts:null;
+      if (!Array.isArray(items)) throw new Error();
+      const incoming=prune(items.map(normalizeReceipt));
+      let stored;
+      try { stored=prune(load()); } catch { return storageError(); }
+      const identities=new Map();
+      const additions=[];
+      for (const row of [...stored,...incoming]) {
+        const key=row.receipt_id ? "id/"+row.receipt_id : "body/"+JSON.stringify(row);
+        const body=JSON.stringify(row);
+        if (identities.has(key) && identities.get(key)!==body) {
+          return status("Import cancelled. Conflicting receipts share an ID. No records were changed.");
+        }
+        identities.set(key,body);
+      }
+      const known=new Set(stored.map(r=>r.receipt_id ? "id/"+r.receipt_id : "body/"+JSON.stringify(r)));
+      for (const row of incoming) {
+        const key=row.receipt_id ? "id/"+row.receipt_id : "body/"+JSON.stringify(row);
+        if (!known.has(key)) { additions.push(row); known.add(key); }
+      }
+      if (stored.length+additions.length>5000) return status("Import would exceed 5,000 receipts. No records were changed.");
+      try { save([...additions,...stored]); render(); }
+      catch { return storageError(); }
+      status("Imported "+additions.length+" local receipts. Skipped "+(items.length-additions.length)+" expired or duplicate entries.");
+    } catch { status("Import cancelled. Check the v1 receipt format and fields. No receipts were imported."); }
+    finally { event.target.value=""; }
   };
 
   $("deleteAll").onclick = () => {
-    if (!load().length) return status("There are no local receipts to delete.");
-    if (confirm("Delete every ParaMat outcome receipt stored in this browser?")) {
-      localStorage.removeItem(KEY); status("All local receipts were deleted."); render();
-    }
+    try {
+      const initial=localStorage.getItem(KEY);
+      if (initial===null || initial==="[]") return status("There are no local receipts to delete.");
+      if (confirm("Delete every local receipt, including unreadable entries? Save a backup first. This cannot be undone.")) {
+        if (initial!==localStorage.getItem(KEY)) return status("The local data changed. Refresh before deleting.");
+        localStorage.removeItem(KEY); status("All local receipts were deleted."); render();
+      }
+    } catch { storageError(); }
   };
   $("reset").onclick = () => setTimeout(()=>status("Form cleared. No saved receipts were changed."),0);
-  render();
+  try { render(); } catch { storageError(); }
 })();
 </script>
 </body>

@@ -6,3 +6,5 @@ downloads/openspool-s3-pn532/*.svg binary
 downloads/openspool-s3-pn532/*.step binary
 downloads/openspool-s3-pn532/*.stl binary
 downloads/openspool-s3-pn532/*.png binary
+lab-files/*.3mf binary
+lab-files/*.zip binary

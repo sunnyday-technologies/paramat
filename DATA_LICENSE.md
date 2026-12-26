@@ -12,10 +12,9 @@ University of Cambridge, CC BY 4.0).
 
 **What this covers and what it doesn't:**
 
-- These files are ParaMat's own compilation: cross-source **consensus
-  statistics** (medians, ranges, source counts and spreads) computed over
-  multiple openly licensed upstreams, plus community-contributed rows with
-  per-row provenance.
+- ParaMat’s compilation includes settings summaries, published product ranges,
+  source counts and material labels. An individual field can have a single source.
+  Upstream attributions and terms remain applicable. See [NOTICE.md](NOTICE.md).
 - No verbatim slicer profile files are contained here or redistributed.
   Numeric print parameters are facts; the compilation and its
   selection/arrangement are ours and are what CC BY 4.0 licenses to you.

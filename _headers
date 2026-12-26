@@ -8,3 +8,7 @@
 /downloads/openspool-s3-pn532/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
+
+/lab-files/*
+  Content-Disposition: attachment
+  X-Content-Type-Options: nosniff

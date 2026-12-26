@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-sdt-theme="dark" data-sdt-bg="consensus">
 <head>
 <meta charset="utf-8">
-<title>PARAMAT3D Poly — instant print settings for your filament: scan and print</title>
+<title>Filament Settings by Material and Brand | PARAMAT3D Poly</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Free, open filament database: search or scan 3,689 filaments, get cross-source consensus print settings (nozzle, bed, flow, drying), and export to your slicer or an NFC spool tag.">
+<meta name="description" content="Find suggested nozzle and bed temperatures, check the sources and export a starting profile for your filament.">
 <link rel="canonical" href="https://paramat3d.com/">
-<meta property="og:title" content="ParaMat3D — instant print settings: scan and print">
-<meta property="og:description" content="Search or scan 3,689 filaments. Consensus print settings from open slicer + manufacturer data, exportable to Orca/Bambu or an NFC spool tag.">
+<meta property="og:title" content="ParaMat3D · Filament settings by material and brand">
+<meta property="og:description" content="Search or scan a filament, compare reported settings and verify them on your printer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.paramat3d.com/"><!-- TEMP: www canonical to dodge LinkedIn stale cache (Inspector down); REVERT to bare after owner posts -->
 <meta property="og:image" content="https://paramat3d.com/og-card.png">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a2351'/%3E%3Crect x='11' y='42' width='42' height='8' rx='3.5' fill='%23ffffff'/%3E%3Crect x='11' y='30' width='34' height='8' rx='3.5' fill='%23ffffff' opacity='.85'/%3E%3Crect x='11' y='18' width='26' height='8' rx='3.5' fill='%2397d700'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"ParaMat — open filament print settings","description":"Cross-source consensus print settings (nozzle/bed temperature, flow, drying) for 3,689 FFF filament product lines, with color variants, SKUs and GTIN barcodes. Aggregated from openly licensed slicer and manufacturer data.","url":"https://paramat3d.com/","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"Sunnyday Technologies"},"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://paramat3d.com/data.json"}],"keywords":["3D printing","filament","print settings","FFF","FDM","PLA","PETG","nozzle temperature"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"ParaMat — open filament print settings","description":"Reported print settings (nozzle and bed temperature and flow where available) for FFF filament products, with color variants, SKUs and GTIN barcodes. Aggregated from openly licensed slicer and manufacturer data.","url":"https://paramat3d.com/","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"Sunnyday Technologies"},"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://paramat3d.com/data.json"}],"keywords":["3D printing","filament","print settings","FFF","FDM","PLA","PETG","nozzle temperature"]}</script>
 <style>
   :root{color-scheme:light;
     --page:#f7f8f5;--card:#ffffff;--ink:#0c2233;--ink2:#46586a;--ink3:#77879a;
@@ -170,16 +170,45 @@
   a{color:var(--cool)}#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--page);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88vw;z-index:50}
   #toast.on{opacity:1}
 </style>
-</head>
+<link rel="stylesheet" href="https://paramat3d.com/assets/sdt/sdt-dark.css">
+<script src="https://paramat3d.com/assets/sdt/sdt-bg.js" defer></script>
+<style>
+#card{scroll-margin-top:80px}
+#card .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+#card .reviewgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+#card .reviewgrid :is(input,select){width:100%;min-height:44px}
+#card .reviewgrid label{display:block;min-width:0;font-size:14px}
+#card .platecheck{display:flex;align-items:flex-start;gap:10px;font-size:14px;margin:10px 0}
+#card .platecheck input{width:20px;height:20px;flex:none;accent-color:#97d700}
+#card .exbtns button:disabled{opacity:.6;cursor:not-allowed}
+#card .hero .big{font-size:clamp(32px,9vw,56px)}
+#card .hero{flex-wrap:wrap}
+@media(max-width:540px){#card .reviewgrid{grid-template-columns:1fr}#card .exbtns button{min-height:44px;flex:1 1 100%}}
+#card .exbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#card .exbtns button{min-width:0;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+#card .rc-head .name,.opt b{min-width:0;overflow-wrap:anywhere}
+@media(max-width:560px){
+ #card .exbtns{grid-template-columns:1fr}
+ .search .row{flex-direction:column}
+ .search .row button{min-height:44px}
+ #q{min-width:0;font-size:16px}
+ .bb-in{display:block;padding:5px 12px 3px}
+ .bb-logo img{height:12px;margin:3px auto 0}
+ .bb-nav{gap:6px;justify-content:space-around;flex-wrap:wrap}
+ .bb-nav a{font-size:12px;display:flex;align-items:center;min-height:36px}
+ #drop .opt{white-space:normal;min-height:44px}
+ #card .hero .big{letter-spacing:-.04em}
+}
+</style></head>
 <body>
 
 <div class="brandbar">
   <div class="bb-in">
     <a class="bb-logo" href="https://sunn3d.com" target="_blank" rel="noopener" aria-label="Sunnyday Technologies"><img src="sdt-wordmark-white.png" alt="Sunnyday Technologies"></a>
     <nav class="bb-nav" aria-label="Site">
-      <a href="predict.html">Predict <sup>β</sup></a>
+      <a href="https://paramat3d.com/predict">Print geometry</a>
       <a href="stats.html">Stats</a>
-      <a href="agents.html">Agents/API</a>
+      <a href="https://paramat3d.com/agents">Agents/API</a>
       <a href="https://github.com/sunnyday-technologies/paramat" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
@@ -189,9 +218,9 @@
   <div class="wrap">
     <header>
       <div class="eyebrow"><span class="d"></span> Open polymer filament reference</div>
-      <h1 class="brandline"><img class="pm-mark" src="paramat3d-wordmark-white.png" alt="PARAMAT3D"><span class="poly">POLY</span><span class="sr">PARAMAT3D Poly — instant print settings for your filament: scan and print</span></h1>
-      <p class="tagline">Instant print settings — <em>scan and print</em>. Tag the spool once with RFID, never look it up again.</p>
-      <p class="sub">Cross-checked consensus from open slicer + manufacturer data — not one vendor's defaults. Search or scan, tune for strength / finish / speed, export to your slicer or an NFC spool tag.</p>
+      <h1 class="brandline"><img class="pm-mark" src="paramat3d-wordmark-white.png" alt="PARAMAT3D"><span class="poly">POLY</span><span class="sr">Filament Settings by Material and Brand | PARAMAT3D Poly</span></h1>
+      <p class="tagline">Find settings for <em>your filament</em>.</p>
+      <p class="sub">Search or scan a spool. Check the reported settings against your printer limits and try a calibration print before exporting a profile.</p>
       <div class="stats" role="group" aria-label="Database size">
         <div class="stat"><b id="st-products">—</b><span>products</span></div>
         <div class="stat"><b id="st-colors">—</b><span>colors</span></div>
@@ -204,7 +233,7 @@
 
   <div class="search">
     <div class="row">
-      <input id="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="drop" aria-label="Search filaments" placeholder="Search brand + material — e.g. Prusament PLA">
+      <input id="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="drop" aria-label="Search filaments" placeholder="Search brand and grade">
       <button class="btn" id="searchbtn">🔍 Search</button>
     </div>
     <div id="drop" role="listbox" aria-label="Search results"></div>
@@ -235,7 +264,7 @@
 
   <footer>
     <h4>Method</h4>
-    <p>Conditions = cross-source consensus of open slicer + manufacturer data (OFD·MIT, Orca/Prusa/Bambu·AGPL, Cura·CC0). Temperature is a range — <b>strength picks the max</b> (higher nozzle temp → stronger layer bond; ~+20 °C headroom above optimal before quality fails, per 948k CAXTON frames). Not measured optima; single-source materials are flagged, and cross-confirmed ones show their source spread.</p>
+    <p>We combine slicer and manufacturer settings from OFD, Orca, Prusa, Bambu and Cura. The range spans source values. A range alone supplies no preset. A blank means the setting is unavailable. A product can have just one source. Check each value for your printer, nozzle and filament grade. A higher temperature does not establish a strength gain.</p>
     <h4>Open RFID ecosystem — tags &amp; readers</h4>
     <p>ParaMat3D's current browser writer creates an <b>OpenSpool 1.0 JSON</b> NDEF record via
       Web NFC ("Write OpenSpool NFC" on any material; <b>Chrome on Android</b> — no app needed).
@@ -269,7 +298,7 @@
       <tr><td><a href="https://github.com/Donkie/Spoolman" target="_blank" rel="noopener">Spoolman</a></td>
         <td>spool inventory &amp; remaining-weight tracking</td><td>self-hosted server; many readers integrate</td><td>open source</td></tr>
       <tr><td><a href="https://github.com/spuder/OpenSpool" target="_blank" rel="noopener">OpenSpool</a></td>
-        <td>OpenSpool JSON tag → Bambu printer auto-apply</td><td>JSON NDEF on NTAG215/216; external ESP32 + PN532 reader and MQTT bridge</td><td>open source</td></tr>
+        <td>OpenSpool JSON tag → compatible Bambu bridge</td><td>JSON NDEF on NTAG215/216; external ESP32 + PN532 reader and MQTT bridge</td><td>open source</td></tr>
       <tr><td><a href="https://specs.openprinttag.org" target="_blank" rel="noopener">OpenPrintTag</a> (Prusa)</td>
         <td>open NFC-V spool-tag specification</td><td>CBOR in NDEF on ISO 15693/NFC-V; designed around ICODE SLIX2; not written by ParaMat today</td><td>open spec</td></tr>
       <tr><td><a href="https://opentag3d.info/spec.html" target="_blank" rel="noopener">OpenTag3D</a></td>
@@ -279,29 +308,30 @@
       <tr><td><a href="https://github.com/SoftFever/OrcaSlicer" target="_blank" rel="noopener">Orca</a> / <a href="https://github.com/prusa3d/PrusaSlicer" target="_blank" rel="noopener">Prusa</a> / <a href="https://github.com/Ultimaker/Cura" target="_blank" rel="noopener">Cura</a> presets</td>
         <td>per-brand tuned profiles inside each slicer</td><td>preset libraries shipped with the slicers</td><td>open source</td></tr>
       <tr class="us"><td>ParaMat3D (this site)</td>
-        <td>cross-source consensus settings with the disagreement shown, barcode/label scan, OpenSpool tag write, strength prediction with calibrated uncertainty</td>
-        <td>merges the openly licensed sources; physics + measured-data model</td><td>MIT code · CC BY data · free</td></tr>
+        <td>reported settings, source counts, barcode and label scan, OpenSpool tag writing and a tensile coupon illustration</td>
+        <td>combines reported settings where available</td><td>MIT code · CC BY data · free</td></tr>
     </table></div>
     <p>Everyone above is credited as part of one ecosystem. We hyperlink the projects under
       genuinely open licenses — including commercially backed open source — and take no affiliate
       fees or paid placements. Research credit:
       <a href="https://github.com/cam-cambridge/caxton" target="_blank" rel="noopener">CAXTON</a>
-      (Cambridge), the million-frame print-monitoring dataset behind our temperature-headroom
-      finding, and the university groups cited per-row in our data.</p>
+      (Cambridge), a print-monitoring dataset, and the university groups cited per-row in our data.</p>
     <h4>Disclaimer</h4>
-    <p>Values are aggregated consensus suggestions, provided <b>AS IS</b> with no warranty — a <i>starting point, not a guarantee</i>. Always run a temperature tower / calibration print, and never exceed your filament's or hotend's rated limits. You are responsible for the settings you apply; ParaMat is not liable for failed prints or equipment damage.</p>
-    <p><b>Max volumetric flow is also a hotend limit.</b> Verify with a quick extrude-in-air test at rising rates: the strand should coil out <i>soft</i> (fully melted); if it comes out <i>stiff/straight</i> you're past the melt capacity — slow down, run hotter, or fit a high-flow hotend. Method: <a href="https://ellis3dp.com/Print-Tuning-Guide/articles/determining_max_volumetric_flow_rate.html" target="_blank" rel="noopener">Ellis' Print Tuning Guide</a>.</p>
+    <p>Values are suggested starting settings, provided <b>AS IS</b> with no warranty — a <i>starting point, not a guarantee</i>. Always run a temperature tower / calibration print, and never exceed your filament's or hotend's rated limits. You are responsible for the settings you apply; ParaMat is not liable for failed prints or equipment damage.</p>
+    <p><b>Flow depends on the hardware.</b> Check the hotend and material limits before using a reported flow value. See <a href="https://ellis3dp.com/Print-Tuning-Guide/articles/determining_max_volumetric_flow_rate.html" target="_blank" rel="noopener">Ellis' Print Tuning Guide</a>.</p>
     <label class="optin"><input type="checkbox" id="telemopt">
-      <span><b>Share anonymous usage counts.</b> Off by default. When on, opening or exporting a material adds +1 to a public per-material counter — no IP, no cookies, no account, nothing personal. The full aggregate is <a href="https://paramat-telemetry.nick-1d7.workers.dev/top" target="_blank" rel="noopener">openly published</a>; it helps rank which filaments the community actually uses. Details in the <a href="legal.html">privacy notes</a>.</span></label>
+      <span><b>Share anonymous usage counts.</b> Off by default. When on, opening or exporting a material adds +1 to a public per-material counter — no IP, no cookies, no account, nothing personal. The full aggregate is <a href="https://telemetry.paramat3d.com/top" target="_blank" rel="noopener">openly published</a>; it helps rank which filaments the community actually uses. Details in the <a href="legal.html">privacy notes</a>.</span></label>
     <div class="legalrow">
-      <a href="predict.html">🧪 ParaMat3D-Poly strength predictor (beta)</a>
-      <a href="progress.html">📉 Progress</a>
+      <a href="https://paramat3d.com/predict">🧪 Explore a tensile coupon</a>
+      <a href="https://paramat3d.com/progress">📉 Progress</a>
+      <a href="design-study.html#lab">3MF research files</a>
+      <a href="holiday-update.html">Project news</a>
       <a href="stats.html">📊 Usage stats</a>
       <a href="legal.html">Terms &amp; privacy</a>
       <a href="https://github.com/sunnyday-technologies/paramat" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/sunnyday-technologies/paramat/blob/main/CONTRIBUTING.md#certified-test-results-mechanical--property-data" target="_blank" rel="noopener">Contribute test data</a>
       <a href="https://github.com/sunnyday-technologies/paramat/issues/new" target="_blank" rel="noopener">Report an issue</a>
-      <a href="mailto:paramat3d@sunn3d.com">Email us</a>
+      <a href="https://cemforge.ai/supplier-portal/contact/?team=paramat">Contact us</a>
       <span style="margin-left:auto">data CC BY 4.0 · code MIT</span>
     </div>
     <p style="margin-top:14px;color:var(--ink3)">© 2026 <a href="https://sunn3d.com" target="_blank" rel="noopener" style="color:inherit">Sunnyday Technologies</a>. ParaMat is a Sunnyday open-data project.</p>
@@ -320,19 +350,6 @@
   const RAW=JSON.parse(document.getElementById("d").textContent);
   const DATA=RAW.materials, GTIN=RAW.gtin||{};
   const FAM2OPT={PLA:"PLA",PETG:"PETG",TPU:"TPU",ABS:"ABS",ASA:"ASA",PC:"PC",PCTG:"PCTG",PP:"PP",TPE:"TPE",HIPS:"HIPS"};
-  // Family-level handling guidance (dry: 0 none/1 recommended/2 required; enc: enclosure)
-  const FAMILY_META={
-    PLA:{dry:0},PLA_CF:{dry:0},PETG:{dry:1,t:65,h:6},PCTG:{dry:1,t:65,h:6},PET:{dry:1,t:65,h:6},
-    ABS:{dry:1,t:65,h:4,enc:1},ASA:{dry:1,t:70,h:4,enc:1},HIPS:{dry:1,t:65,h:4,enc:1},
-    TPU:{dry:2,t:60,h:8},TPE:{dry:2,t:55,h:8},PC:{dry:2,t:80,h:6,enc:1},PP:{dry:1,t:60,h:6,enc:1},
-    PA:{dry:2,t:80,h:12,enc:1},"PA-CF":{dry:2,t:80,h:12,enc:1},PVA:{dry:2,t:45,h:8},PVB:{dry:1,t:55,h:6},
-    PCL:{dry:0},PPS:{dry:1,t:120,h:4,enc:1},PEEK:{dry:2,t:120,h:3,enc:2},PEKK:{dry:2,t:120,h:3,enc:2},PSU:{dry:2,t:120,h:3,enc:2},PPSU:{dry:2,t:120,h:3,enc:2},OTHER:{dry:1}};
-  function metaChips(fam){
-    const m=FAMILY_META[String(fam||"").toUpperCase()]||{};let h="";
-    if(m.dry>=1)h+=`<span class="chip warn">💧 ${m.dry>=2?"Dry before use":"Drying recommended"}${m.t?` · ${m.t}°C/${m.h}h`:""}</span>`;
-    if(m.enc>=1)h+=`<span class="chip warn">📦 Enclosure ${m.enc>=2?"required":"recommended"}</span>`;
-    return h;
-  }
   // Flammability is a CERTIFIED, product-specific rating (UL94) — never inferred.
   // Only surfaced when the product name / label explicitly states it, marked "as stated".
   function flameLabel(text){
@@ -353,7 +370,7 @@
 
   // ---- opt-in anonymous telemetry (OFF by default; aggregate-only, no IP/UA/cookies stored;
   //      the aggregate is public — see /top on the worker and legal.html) ----
-  const TELEM="https://paramat-telemetry.nick-1d7.workers.dev";
+  const TELEM="https://telemetry.paramat3d.com";
   const TKEY="paramat_telemetry_v1";
   const telemOn=()=>{try{return localStorage.getItem(TKEY)==="1"}catch(e){return false}};
   // force=true for EXPLICIT user actions (flagging a result) — still anonymous,
@@ -379,9 +396,7 @@
     document.getElementById("heroband").prepend(v);
   }catch(e){}})();
 
-  const byFam={};DATA.forEach(m=>{if(m.noz!=null)(byFam[m.family]=byFam[m.family]||[]).push(m.noz)});
-  const famMed={};for(const f in byFam){const a=byFam[f].sort((x,y)=>x-y);famMed[f]=a[a.length>>1]}
-  DATA.forEach((m,i)=>{m._k=((m.brand||"")+" "+(m.product||"")+" "+(m.family||"")).toLowerCase();m._i=i});
+  DATA.forEach((m,i)=>{m._k=((m.brand||"")+" "+(m.product||"")+" "+(m.family||"")+" "+(m.source_material||"")).toLowerCase();m._i=i});
 
   const q=document.getElementById("q"),drop=document.getElementById("drop"),card=document.getElementById("card");
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -394,33 +409,45 @@
     const g=`https://github.com/sunnyday-technologies/paramat/issues/new?title=${encodeURIComponent("Add filament: ")}${s}`;
     return `<div class="opt" style="cursor:default;display:block;white-space:normal"><span style="color:var(--ink3)">Not listed? Submit it for addition — </span><a href="${m}" style="color:var(--cool)">email the label photo</a><span style="color:var(--ink3)"> or </span><a href="${g}" target="_blank" rel="noopener" style="color:var(--cool)">open a request</a><span style="color:var(--ink3)">. Reviewed, then added.</span></div>`};
   let shown=[],hl=-1;
-  function search(t){t=t.trim().toLowerCase();if(!t){drop.classList.remove("on");return}
+  function closeMatches(){
+    shown=[];hl=-1;drop.classList.remove("on");q.setAttribute("aria-expanded","false");
+    q.removeAttribute("aria-activedescendant");
+  }
+  function submitSearch(){
+    search(q.value);
+    const key=q.value.trim().toLowerCase();
+    const same=DATA.filter(m=>!m.ambiguous_name&&(m.brand+" "+m.product).toLowerCase()===key);
+    if(same.length===1)pick(same[0]);else q.focus();
+  }
+  function search(t){
+    closeMatches();
+    if(cur){cur=null;card.innerHTML="";card.className="";
+      try{history.replaceState(null,"",location.pathname)}catch{}}
+    t=t.trim().toLowerCase();if(!t)return;
     const tk=t.split(/\s+/),r=[];for(const m of DATA){if(tk.every(k=>m._k.includes(k))){r.push(m);if(r.length>=40)break}}
     const fuzzy=!r.length;if(fuzzy)r.push(...fuzzyMatch(t,15));   // forgiving fallback: partial/word-order matches
     shown=r;hl=-1;drop.innerHTML=(fuzzy&&r.length?`<div class="opt" style="color:var(--ink3);cursor:default">No exact match — closest:</div>`:"")
-      +(r.length?r.map((m,j)=>`<div class="opt" role="option" data-j="${j}"><b>${esc(m.brand)}</b> ${esc(m.product)}<span class="fam">${esc(m.family||"?")}</span></div>`).join("")+(fuzzy?submitRow(t):""):`<div class="opt" style="color:var(--ink3);cursor:default">No match — try just the brand.</div>`+submitRow(t));drop.classList.add("on");q.setAttribute("aria-expanded","true")}
+      +(r.length?r.map((m,j)=>`<div class="opt" role="option" aria-selected="false" id="match-${j}" data-j="${j}"><b>${esc(m.brand)}</b> ${esc(m.product)}<span class="fam">${esc(m.source_material||m.family||"?")}${m.ambiguous_name?" · review "+esc(m.src):""}</span></div>`).join("")+(fuzzy?submitRow(t):""):`<div class="opt" style="color:var(--ink3);cursor:default">No match — try just the brand.</div>`+submitRow(t));drop.classList.add("on");q.setAttribute("aria-expanded","true")}
   q.addEventListener("input",()=>search(q.value));
   q.addEventListener("keydown",e=>{
     if(e.key==="Enter"){e.preventDefault();
       if(hl>=0&&shown[hl]){pick(shown[hl]);return}
-      search(q.value);if(shown.length)pick(shown[0]);return}   // standard search: Enter = top match
+      submitSearch();return}
+    if(e.key==="Escape"){closeMatches();return}
     if(!shown.length)return;
     if(e.key==="ArrowDown"){hl=Math.min(hl+1,shown.length-1);paint();e.preventDefault()}
     else if(e.key==="ArrowUp"){hl=Math.max(hl-1,0);paint();e.preventDefault()}
-    else if(e.key==="Escape")drop.classList.remove("on")});
-  document.getElementById("searchbtn").onclick=()=>{
-    search(q.value);
-    if(shown.length===1)pick(shown[0]);else if(!q.value.trim())q.focus();};
-  // popular-search chips: run the search and jump to the top match
+  });
+  document.getElementById("searchbtn").onclick=submitSearch;
   document.getElementById("quick").addEventListener("click",e=>{
     const b=e.target.closest("button[data-q]");if(!b)return;
-    q.value=b.dataset.q;search(q.value);if(shown.length)pick(shown[0]);});
+    q.value=b.dataset.q;submitSearch();});
   // "/" focuses search (unless typing in a field)
   document.addEventListener("keydown",e=>{
     if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});
-  function paint(){const os=drop.querySelectorAll(".opt[data-j]");os.forEach((c,j)=>c.classList.toggle("hl",j===hl));if(hl>=0&&os[hl])os[hl].scrollIntoView({block:"nearest"})}
+  function paint(){const os=drop.querySelectorAll(".opt[data-j]");os.forEach((c,j)=>{c.classList.toggle("hl",j===hl);c.setAttribute("aria-selected",String(j===hl));c.id="match-"+j});if(hl>=0)q.setAttribute("aria-activedescendant","match-"+hl);if(hl>=0&&os[hl])os[hl].scrollIntoView({block:"nearest"})}
   drop.addEventListener("click",e=>{const o=e.target.closest(".opt");if(o&&o.dataset.j)pick(shown[+o.dataset.j])});
-  document.addEventListener("click",e=>{if(!e.target.closest(".search")){drop.classList.remove("on");q.setAttribute("aria-expanded","false")}});
+  document.addEventListener("click",e=>{if(!e.target.closest(".search")&&!e.target.closest("#quick"))closeMatches()});
 
   // ---- barcode scan (html5-qrcode — cross-platform incl. iOS Safari) ----
   const scanbox=document.getElementById("scanbox"),scanmsg=document.getElementById("scanmsg");
@@ -746,7 +773,7 @@
   function showCandidates(list,msg){
     shown=list;hl=-1;
     drop.innerHTML=list.length
-      ? list.map((m,j)=>`<div class="opt" data-j="${j}"><b>${esc(m.brand)}</b> ${esc(m.product)}<span class="fam">${esc(m.family||"?")}</span></div>`).join("")
+      ? list.map((m,j)=>`<div class="opt" data-j="${j}"><b>${esc(m.brand)}</b> ${esc(m.product)}<span class="fam">${esc(m.source_material||m.family||"?")}${m.ambiguous_name?" · review "+esc(m.src):""}</span></div>`).join("")
       : `<div class="opt" style="color:var(--ink3);cursor:default">${esc(msg||"No match")}</div>`+submitRow(q.value);
     drop.classList.add("on");
   }
@@ -803,21 +830,21 @@
     if(p.flow!=null)tiles.push(`<div class="tile"><div class="k">Flow ratio - label</div><div class="v tnum">${p.flow}</div></div>`);
     if(p.mvs!=null)tiles.push(`<div class="tile"><div class="k">Max volumetric speed - label</div><div class="v tnum">${p.mvs}<span class="u"> mm&sup3;/s</span></div></div>`);
     if(p.retraction&&p.retraction.distance!=null)tiles.push(`<div class="tile"><div class="k">Retraction - label</div><div class="v tnum">${p.retraction.distance}<span class="u"> mm${p.retraction.speed!=null?` / ${p.retraction.speed} mm/s`:""}</span></div></div>`);
-    shown=cands;
+    closeMatches();cur=null;
     const cbtns=cands.length
-      ? `<div class="prov" style="padding-bottom:6px"><b>Match in our database</b> — tap for consensus + strength/finish goal:</div><div style="padding:0 16px 14px;display:flex;flex-wrap:wrap;gap:6px">${cands.slice(0,6).map((m,j)=>`<button class="btn cand" data-j="${j}" style="font-size:12.5px">${esc(m.brand)} ${esc(m.product)}</button>`).join("")}</div>`
+      ? `<div class="prov" style="padding-bottom:6px"><b>Match in our database</b> — view reported settings:</div><div style="padding:0 16px 14px;display:flex;flex-wrap:wrap;gap:6px">${cands.slice(0,6).map((m,j)=>`<button class="btn cand" data-j="${j}" style="font-size:12.5px">${esc(m.brand)} ${esc(m.product)}</button>`).join("")}</div>`
       : `<div class="prov">No close database match — the label's own values above are your reference.${submitRow([p.brand,p.product,p.fam].filter(Boolean).join(" "))}</div>`;
     card.className="on";
     card.innerHTML=`<div class="rc">
       <div class="rc-head"><div class="name">📷 Read from your label</div>
-        <div class="chips">${fam?`<span class="chip">${esc(fam)}</span>`:""}<span class="chip warn">OCR — verify against the spool</span>${metaChips(p.fam)}${p.flame?`<span class="chip">🔥 ${esc(p.flame)} · as stated</span>`:""}</div></div>
+        <div class="chips">${fam?`<span class="chip">${esc(fam)}</span>`:""}<span class="chip warn">OCR — verify against the spool</span>${p.flame?`<span class="chip">🔥 ${esc(p.flame)} · as stated</span>`:""}</div></div>
       ${tiles.length?`<div class="tiles">${tiles.join("")}</div>`:`<div class="prov">No structured settings detected — try search by name.</div>`}
       ${p.raw?`<details class="prov"><summary><b>Review captured label text</b></summary>${p.ids&&p.ids.length?`<div style="margin-top:7px"><b>Possible product/lot codes:</b> ${p.ids.map(esc).join(", ")}</div>`:""}<pre style="white-space:pre-wrap;max-height:180px;overflow:auto">${esc(p.raw)}</pre></details>`:""}
       <div class="export"><h3>🗄 Add to your shelf</h3>
         <div class="row"><input id="spoolname" placeholder="Name this spool" value="${esc([p.brand,p.product].filter(Boolean).join(" ")||fam||'Filament')}" style="flex:1;min-width:0;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><button class="btn pri" id="savespool" style="justify-content:center">Save</button></div></div>
       ${cbtns}
     </div>`;
-    card.querySelectorAll(".cand").forEach(b=>b.onclick=()=>pick(shown[+b.dataset.j]));
+    card.querySelectorAll(".cand").forEach(b=>b.onclick=()=>pick(cands[+b.dataset.j]));
     const sv=document.getElementById("savespool");
     if(sv)sv.onclick=()=>shelfAdd({name:(document.getElementById("spoolname").value||p.product||fam||"Filament"),
       family:fam,brand:p.brand||null,color:p.color||null,noz:p.noz,bed:p.bed,spd:p.spd,
@@ -832,10 +859,20 @@
   // ---- personal shelf: on-device inventory of YOUR spools (works for rare/uncatalogued) ----
   const SHELF="paramat_shelf_v1";
   const FAMS=["PLA","PETG","ABS","ASA","TPU","TPE","PC","PCTG","PET","PA","PA-CF","PP","PPS","PVA","PVB","PCL","HIPS","PEEK","PEKK","PSU","PPSU","OTHER"];
-  function shelfGet(){try{return JSON.parse(localStorage.getItem(SHELF)||"[]")}catch(e){return[]}}
-  function shelfSet(a){try{localStorage.setItem(SHELF,JSON.stringify(a))}catch(e){toast("Storage full — export a backup.")}updateShelf();}
+  function shelfGet(){
+    try{const a=JSON.parse(localStorage.getItem(SHELF)??"[]");if(Array.isArray(a)&&a.every(v=>v&&typeof v==="object"&&!Array.isArray(v)))return a;}catch{}
+    return [];
+  }
+  function shelfSet(a){
+    try{
+      const raw=localStorage.getItem(SHELF);
+      const prior=raw==null?[]:JSON.parse(raw);
+      if(!Array.isArray(prior)||prior.some(v=>!v||typeof v!=="object"||Array.isArray(v)))throw Error();
+      localStorage.setItem(SHELF,JSON.stringify(a));updateShelf();return true;
+    }catch{toast("Shelf unchanged. Check storage or recover the existing backup.");return false}
+  }
   function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
-  function shelfAdd(it){it.id=newId();it.ts=Date.now();shelfSet([it].concat(shelfGet()));toast("Saved to your shelf");if(shelfOpen)renderShelf(true);}
+  function shelfAdd(it){it.id=newId();it.ts=Date.now();if(!shelfSet([it].concat(shelfGet())))return false;toast("Saved to your shelf");if(shelfOpen)renderShelf(true);return true;}
   function shelfDel(id){shelfSet(shelfGet().filter(x=>x.id!==id));renderShelf(true);}
   function updateShelf(){const el=document.getElementById("shelfcount");if(el)el.textContent=shelfGet().length;}
   function fmtT(t){return t==null?"—":(Array.isArray(t)?(t[0]===t[1]?t[0]:t[0]+"–"+t[1]):t);}
@@ -852,13 +889,13 @@
     editId=item?item.id:null;const it=item||{};
     const noz=Array.isArray(it.noz)?it.noz:(it.noz!=null?[it.noz,it.noz]:[null,null]);
     const bed=Array.isArray(it.bed)?it.bed:(it.bed!=null?[it.bed,it.bed]:[null,null]);
-    const v=x=>x==null?"":x, cf=(it.family||"PLA").toUpperCase();
+    const v=x=>x==null?"":x, cf=(it.family||"").toUpperCase();
     const F=(id,l,val,t,st)=>`<div class="fld"><label>${l}</label><input id="${id}" type="${t||'text'}" ${st||""} value="${esc(v(val))}"></div>`;
     document.getElementById("editbox").innerHTML=`<div class="rc" style="margin-top:8px">
       <div class="rc-head"><div class="name" style="font-size:16px">${editId?"Edit spool":"Add a spool manually"}</div></div>
       <div class="fgrid" style="grid-template-columns:1fr;padding-top:12px"><div class="fld"><label>Name</label><input id="f_name" value="${esc(v(it.name))}" placeholder="e.g. Generic PVA — Transparent Yellow"></div></div>
       <div class="fgrid">
-        <div class="fld"><label>Family</label><select id="f_fam">${FAMS.map(f=>`<option ${f===cf?"selected":""}>${f}</option>`).join("")}</select></div>
+        <div class="fld"><label>Family</label><select id="f_fam"><option value="">Choose family</option>${FAMS.map(f=>`<option ${f===cf?"selected":""}>${f}</option>`).join("")}</select></div>
         ${F("f_brand","Brand (optional)",it.brand)}
         ${F("f_nzl","Nozzle min °C",noz[0],"number")}${F("f_nzh","Nozzle max °C",noz[1],"number")}
         ${F("f_bdl","Bed min °C",bed[0],"number")}${F("f_bdh","Bed max °C",bed[1],"number")}
@@ -883,9 +920,9 @@
       flow:num("f_flow"),mvs:num("f_mvs"),retr:num("f_retr"),retr_v:num("f_retrv"),
       fan_lo:num("f_fanl"),fan_hi:num("f_fanh"),pa:num("f_pa"),drynote:document.getElementById("f_dry").value.trim()||null,
       weight:num("f_wt"),remaining:num("f_rem"),
-      notes:document.getElementById("f_notes").value.trim()||null, source:editId?undefined:"manual"};
-    if(editId){shelfSet(shelfGet().map(x=>x.id===editId?Object.assign({},x,it,{id:editId}):x));toast("Updated");}
-    else shelfAdd(it);
+      notes:document.getElementById("f_notes").value.trim()||null, ...(editId?{}:{source:"manual"})};
+    if(editId){const old=shelfGet();if(!old.some(x=>x.id===editId)||!shelfSet(old.map(x=>x.id===editId?Object.assign({},x,it,{id:editId,edited:true}):x)))return;toast("Updated");}
+    else if(!shelfAdd(it))return;
     document.getElementById("editbox").innerHTML="";editId=null;shelfOpen=true;renderShelf(true);
   }
 
@@ -915,12 +952,12 @@
     el.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openForm(shelfGet().find(y=>y.id===b.dataset.edit)));
     const j=document.getElementById("shelfjson"),c=document.getElementById("shelfcsv");
     if(j)j.onclick=()=>dl("my-filaments.json",JSON.stringify(shelfGet(),null,2),"application/json");
-    if(c)c.onclick=()=>{const rows=[["name","brand","family","nozzle_c","bed_c","flow","max_vol_mm3s","retraction_mm","fan_min","fan_max","notes","source"]].concat(shelfGet().map(x=>[x.name||"",x.brand||"",x.family||"",fmtT(x.noz),fmtT(x.bed),x.flow||"",x.mvs||"",x.retr||"",x.fan_lo||"",x.fan_hi||"",x.notes||"",x.source||""]));dl("my-filaments.csv",rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n"),"text/csv");};
+    if(c)c.onclick=()=>{const rows=[["name","brand","family","nozzle_c","bed_c","flow","max_vol_mm3s","retraction_mm","fan_min","fan_max","notes","source"]].concat(shelfGet().map(x=>[x.name||"",x.brand||"",x.family||"",fmtT(x.noz),fmtT(x.bed),x.flow??"",x.mvs??"",x.retr??"",x.fan_lo??"",x.fan_hi??"",x.notes||"",x.source||""]));dl("my-filaments.csv",rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n"),"text/csv");};
     document.getElementById("shelfimp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
       r.onload=()=>{try{const imp=JSON.parse(r.result);if(!Array.isArray(imp)){toast("Not a shelf backup");return}
         const cur=shelfGet(),ids=new Set(cur.map(x=>x.id));let add=0;
         imp.forEach(x=>{if(x&&typeof x==="object"){if(!x.id||ids.has(x.id))x.id=newId();cur.push(x);ids.add(x.id);add++}});
-        shelfSet(cur);toast("Imported "+add);renderShelf(true);}catch(err){toast("Import failed — not valid JSON")}};
+        if(!shelfSet(cur))return;toast("Imported "+add);renderShelf(true);}catch(err){toast("Import failed — not valid JSON")}};
       r.readAsText(f);};
     document.getElementById("shelfshare").onclick=()=>{
       try{const s=btoa(unescape(encodeURIComponent(JSON.stringify(shelfGet()))));
@@ -936,48 +973,101 @@
         const cur=shelfGet(),ids=new Set(cur.map(x=>x.id));imp.forEach(x=>{if(!x.id||ids.has(x.id))x.id=newId();cur.push(x)});shelfSet(cur);toast("Imported "+imp.length);}
       history.replaceState(null,"",location.pathname);}catch(e){}})();
   updateShelf();
+  let cur=null,goal="balanced";
   // deep link: #m=<slug> opens a material directly (shareable URLs)
   (function(){const h=location.hash.match(/#m=(\w+)/);if(!h)return;
-    const m=DATA.find(x=>slugOf(x)===h[1]);if(m)pick(m);})();
+    const matches=DATA.filter(x=>slugOf(x)===h[1]);
+    if(matches.length===1)pick(matches[0]);else toast("Check brand and grade. Select the exact product in search.");})();
 
   // ---- result + export ----
-  let cur=null,goal="balanced";
-  function pick(m){cur=m;goal="balanced";q.value=m.brand+" "+m.product;drop.classList.remove("on");render();
-    try{history.replaceState(null,"","#m="+slugOf(m))}catch(e){}   // shareable deep link
+  function pick(m){if(!m)return;cur=m;goal="balanced";q.value=m.brand+" "+m.product;closeMatches();render();
+    try{history.replaceState(null,"",m.ambiguous_slug?location.pathname:"#m="+slugOf(m))}catch(e){}   // shareable deep link
     telem("pick",m);
     card.scrollIntoView({behavior:"smooth",block:"nearest"})}
 
-  function openSpool(m){const o={protocol:"openspool",version:"1.0",type:(FAM2OPT[m.family]||m.family||"PLA"),brand:m.brand,min_temp:String(m.nmin??m.noz??""),max_temp:String(m.nmax??m.noz??"")};const h=(m.hex||[]).find(v=>/^#?[0-9a-f]{6}$/i.test(v));if(h)o.color_hex=h.replace("#","").toUpperCase();if(m.dens!=null)o.density=m.dens;return o;}
-  // OrcaSlicer / Bambu Studio importable filament preset (values as string arrays)
-  function orcaProfile(m,temp){const s=v=>[String(v)];
-    const o={type:"filament",name:`${m.brand} ${m.product} · ParaMat`,from:"User",is_custom_defined:"1",version:"1.9.0.0",
-      filament_type:s((m.family||"PLA").replace("OTHER","PLA")),
-      nozzle_temperature:s(temp??m.noz??210),nozzle_temperature_initial_layer:s(m.noz_fl??((temp??m.noz??210)+5)),
-      hot_plate_temp:s(m.bed??60),hot_plate_temp_initial_layer:s(m.bed??60),
-      textured_plate_temp:s(m.bed??60),textured_plate_temp_initial_layer:s(m.bed??60)};
-    if(m.flow!=null)o.filament_flow_ratio=s(m.flow);
-    if(m.mvs!=null)o.filament_max_volumetric_speed=s(m.mvs);
-    if(m.dens!=null)o.filament_density=s(m.dens);
-    if(m.fan_lo!=null)o.fan_min_speed=s(m.fan_lo);
-    if(m.fan_hi!=null)o.fan_max_speed=s(m.fan_hi);
-    if(m.retr!=null)o.filament_retraction_length=s(m.retr);
-    if(m.pa!=null){o.enable_pressure_advance=s("1");o.pressure_advance=s(m.pa);}
-    return o;}
+  function hasFamily(m){return !!m.family && m.family!=="OTHER" && !m.evidence_hold}
+  function canWriteSpool(m){
+    return hasFamily(m)&&["PLA","ABS","PETG","TPU","ASA","PC","PA","PA-CF","PVA","PP"].includes(m.family)&&Number.isFinite(m.nmin)&&m.nmin>0&&Number.isFinite(m.nmax)&&m.nmin<=m.nmax;
+  }
+  function openSpool(m){
+    if(!canWriteSpool(m))return null;
+    const o={protocol:"openspool",version:"1.0",type:(FAM2OPT[m.family]||m.family),brand:m.brand,min_temp:String(m.nmin),max_temp:String(m.nmax)};
+    if(m.dens!=null)o.density=m.dens;
+    return o;
+  }
+  function inRange(value,lo,hi){
+    return Number.isFinite(value)&&Number.isFinite(lo)&&Number.isFinite(hi)&&lo<=value&&value<=hi;
+  }
+  function chosenPoint(lo,hi,entry){
+    if(typeof entry!=="string"||!/^\d+$/.test(entry.trim()))return null;
+    const value=Number(entry);
+    return inRange(value,lo,hi)?value:null;
+  }
+  function rangeText(lo,hi){
+    if(lo==null&&hi==null)return "—";
+    if(lo===hi)return String(lo);
+    if(lo==null)return "≤ "+hi;
+    if(hi==null)return "≥ "+lo;
+    return lo+"–"+hi;
+  }
+  function fieldChoice(label,id,lo,hi){
+    if(!inRange(lo,lo,hi))return "";
+    return `<label class="fld">${label} · ${rangeText(lo,hi)} °C<input id="${id}" type="number" inputmode="numeric" step="1" min="${lo}" max="${hi}" placeholder="Choose °C" autocomplete="off"></label>`;
+  }
+  function evidenceNote(m){
+    const basis=(k,v)=>esc(m[k+"_basis"]||(v!=null?"catalog preset summary":"missing"));
+    const ref=(link,name)=>typeof link==="string" && /^https:\/\/github\.com\/SimplyPrint\/open-filament-database\/blob\/[0-9a-f]{40}\/data\/[^?#]+\.json$/.test(link)
+      ? ` · <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${name}</a>` : "";
+    return `<div class="prov">Nozzle · ${basis("noz",m.noz)}<br>Bed · ${basis("bed",m.bed)}
+      ${ref(m.ofd_profile,"Open Filament Database") }${ref(m.ofd_material_profile,"Material preset")}</div>`;
+  }
+  // Emit a bed setting only for the plate the operator selected.
+  function orcaProfile(m,temp,bed,plate,first,firstBed){
+    if(!hasFamily(m)||!["hot_plate_temp","textured_plate_temp"].includes(plate))return null;
+    if(![temp,first].every(v=>Number.isInteger(v)&&v>0&&inRange(v,m.nmin,m.nmax)))return null;
+    if(![bed,firstBed].every(v=>Number.isInteger(v)&&v>=0&&inRange(v,m.bmin,m.bmax)))return null;
+    const s=v=>[String(v)];
+    const profile={type:"filament",name:`${m.brand} ${m.product} · ParaMat ${plate==="hot_plate_temp"?"Hot":"Textured"}`,
+      from:"User",is_custom_defined:"1",version:"1.9.0.0",filament_type:s(m.family),
+      nozzle_temperature:s(temp),nozzle_temperature_initial_layer:s(first),
+      [plate]:s(bed),[plate+"_initial_layer"]:s(firstBed)};
+    if(m.noz_published&&m.noz_published.every(Number.isFinite)){
+      profile.nozzle_temperature_range_low=s(m.noz_published[0]);
+      profile.nozzle_temperature_range_high=s(m.noz_published[1]);
+    }
+    return profile;
+  }
   function dl(name,text,mime){const b=new Blob([text],{type:mime});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
 
   function render(){const m=cur;if(!m)return;
-    const vspd=m.mvs!=null?Math.round(m.mvs/0.08):null;   // implied max speed @0.2×0.4 mm
     let temp,note;
-    if(goal==="strength"){temp=m.strength_noz??m.noz;note="Higher nozzle temp → stronger interlayer bond (~+20 °C headroom before quality fails)."}
-    else if(goal==="finish"){temp=m.nmin??m.noz;note="Lower nozzle temp → cleaner surface, less stringing, some strength cost."}
-    else if(goal==="fast"){temp=m.strength_noz??m.noz;note=`Run to the material's max volumetric flow${vspd?` (≈ ${vspd} mm/s at 0.2×0.4 mm)`:""} and the hot end of the range so the melt keeps up — but confirm your hotend can hit it (see the flow-test note below).`}
-    else{temp=m.noz;note="Cross-source consensus — a balanced starting point."}
-    const hasR=m.nmin!=null&&m.nmax!=null&&m.nmax>m.nmin,gm=famMed[m.family],dl_=(m.noz!=null&&gm!=null)?m.noz-gm:null;
-    // trust signal: cross-source spread (IQR) — tight spread = strong agreement
+    const labels={balanced:"Settings",strength:"Upper",finish:"Lower"};
+    if(goal==="strength"||goal==="finish"){
+      temp=goal==="strength"?m.nmax:m.nmin;
+      note="A bound describes the source data. It does not predict strength or finish.";
+    }else{
+      temp=m.noz;
+      note=temp!=null?"Rounded median of available presets. Check the exact grade and printer."
+        :m.nmin!=null?"The source gives a range. Choose a setting for your printer before export."
+        :"No published nozzle setting in this edition. Check the exact grade.";
+    }
+    if(m.evidence_hold)note=m.evidence_hold;
+    else if(!hasFamily(m))note="Source material shown. No verified export type for this grade.";
+    const hasR=m.nmin!=null&&m.nmax!=null&&m.nmax>m.nmin;
     const conf=m.ns>=2
-      ?`<span class="chip ok">✓ ${m.ns} sources · ${m.niqr!=null?`within ${m.niqr} °C`:"exact match"}</span>`
+      ?`<span class="chip">${esc(m.ns)} sources · ${m.niqr!=null?`nozzle IQR ${esc(m.niqr)} °C`:"nozzle spread unavailable"}</span>`
       :`<span class="chip warn">! single source</span>`;
-    const slug=slugOf(m);
+    const spool=openSpool(m);
+    const selectable=hasFamily(m)&&inRange(m.nmin,m.nmin,m.nmax)&&inRange(m.bmin,m.bmin,m.bmax);
+    const selections=selectable?`<div class="fgrid reviewgrid">
+      <label class="fld">Build plate<select id="userPlate"><option value="">Choose plate</option><option value="hot_plate_temp">Hot plate</option><option value="textured_plate_temp">Textured plate</option></select></label>
+      <div class="note">Select this same plate in your slicer. Other plates can inherit different temperatures.</div>
+      ${fieldChoice("Nozzle","userNozzle",m.nmin,m.nmax)}
+      ${fieldChoice("Bed","userBed",m.bmin,m.bmax)}
+      ${fieldChoice("First-layer nozzle","firstNozzle",m.nmin,m.nmax)}
+      ${fieldChoice("First-layer bed","firstBed",m.bmin,m.bmax)}</div>
+      <label class="platecheck"><input type="checkbox" id="gradeOK"> I checked the grade, printer and plate limits for these four temperatures.</label>`:"";
+    const slug=slugOf(m)+(m.ambiguous_slug?"_"+m._i:"");
     const ex=[];
     const px=(k,v,u)=>{if(v!=null&&v!=="")ex.push(`<div class="tile"><div class="k">${k}</div><div class="v tnum">${esc(v)}${u?`<span class="u"> ${u}</span>`:""}</div></div>`)};
     px("Nozzle 1st layer",m.noz_fl,"°C");px("Bed 1st layer",m.bed_fl,"°C");
@@ -989,51 +1079,75 @@
     card.className="on";
     card.innerHTML=`<div class="rc">
       <div class="rc-head"><div class="name"><span class="brand">${esc(m.brand)}</span> ${esc(m.product)}</div>
-        <div class="chips"><span class="chip">${esc(m.family||"?")}</span>${conf}${m.perm?'<span class="chip ok">open license</span>':""}${metaChips(m.family)}${flameChip(m.product)}</div>${sw}</div>
-      <div class="goal">${["balanced","strength","finish","fast"].map(g=>`<button data-g="${g}" class="${g===goal?"on":""}">${g[0].toUpperCase()+g.slice(1)}${g==="balanced"?" ★":""}</button>`).join("")}</div>
-      <div class="goal-note">${note}</div>
-      <div class="hero"><div class="big tnum">${temp??"—"}<span class="u"> °C</span></div>
-        <div class="rng">nozzle${hasR?` · range <b>${m.nmin}–${m.nmax} °C</b>`:``}${dl_!=null&&Math.abs(dl_)>=3?`<br><span class="delta">${dl_>0?"+":""}${dl_} °C vs generic ${esc(m.family)}</span>`:``}</div></div>
+        <div class="chips"><span class="chip">${esc(m.source_material||m.family||"?")}</span>${conf}${m.perm?'<span class="chip ok">permissive source</span>':""}${flameChip(m.product)}</div>${sw}</div>
+      <div class="goal">${(m.nmin!=null&&m.nmax!=null&&m.nmin!==m.nmax?["balanced","strength","finish"]:["balanced"]).map(g=>`<button data-g="${g}" class="${g===goal?"on":""}">${labels[g]}</button>`).join("")}</div>
+      <div class="goal-note" aria-live="polite">${note} Check the material and equipment limits before export.</div>
+      <div class="hero"><div class="big tnum">${temp??rangeText(m.nmin,m.nmax)}<span class="u"> °C</span></div>
+        <div class="rng">Nozzle${temp!=null&&hasR?` · ${rangeText(m.nmin,m.nmax)} °C`:""}</div></div>
+      ${evidenceNote(m)}
       <div class="tiles">
-        <div class="tile"><div class="k">Bed</div><div class="v tnum">${m.bed??"—"}<span class="u"> °C</span></div></div>
-        <div class="tile"><div class="k">Flow</div><div class="v tnum">${m.flow??"—"}</div></div>
-        <div class="tile"><div class="k">Max vol. flow</div><div class="v tnum">${m.mvs??"—"}<span class="u"> mm³/s</span></div>${vspd?`<div style="font-size:11px;color:var(--ink3);margin-top:2px">≈ ${vspd} mm/s @0.2×0.4</div>`:""}</div>
+        <div class="tile"><div class="k">Bed</div><div class="v tnum">${m.bed??rangeText(m.bmin,m.bmax)}<span class="u"> °C</span></div>
+        ${m.bed!=null&&m.bmin!=null&&m.bmax!==m.bmin?`<small>${rangeText(m.bmin,m.bmax)} °C</small>`:""}</div>
         <div class="tile"><div class="k">Density</div><div class="v tnum">${m.dens??"—"}<span class="u"> g/cm³</span></div></div>
         ${m.chamber!=null?`<div class="tile"><div class="k">Chamber</div><div class="v tnum">${m.chamber}<span class="u"> °C</span></div></div>`:""}</div>
       ${extraHtml}
       <div class="export">
-        <h3>🏷️ Assign to a reusable RFID tag</h3>
-        <div class="note">Write an OpenSpool 1.0 JSON NDEF record to a writable NTAG215/216 tag. This does not create an OpenPrintTag or OpenTag3D record. OpenSpool can pass the settings to supported Bambu printers through its separate ESP32/PN532 bridge.</div>
+        <h3>Review settings for your printer</h3>
+        <div class="note">${selectable?"The displayed ranges summarize sources. Check each value against your equipment, including both first-layer settings. Only the selected plate is configured. Keep your machine profile and review startup and purge commands. A printer can heat above the shown print range during startup.":"Slicer export needs a resolved material type, complete ranges and no open conflict."}</div>
+        <div class="note">${spool?"Write an OpenSpool 1.0 JSON NDEF record to a writable NTAG215/216 tag. This does not create an OpenPrintTag or OpenTag3D record. Check reader and printer support before writing. No color or plate setting is written.":"OpenSpool export requires a supported type and both nozzle bounds."}</div>
+        ${selections}<div id="exportState" class="note" role="status"></div>
         <div class="exbtns">
-          <button class="btn" id="saveshelf">🗄 Save to shelf</button>
-          <button class="btn pri" id="dorca">⬇ Slicer profile (.json)</button>
-          <button class="btn" id="nfc">Write OpenSpool NFC</button>
-          <button class="btn" id="dos">OpenSpool JSON</button>
+          <button class="btn" id="saveshelf" ${m.evidence_hold?"disabled":""}>🗄 Save to shelf</button>
+          <button class="btn pri" id="dorca" disabled>⬇ Temperature profile (.json)</button>
+          <button class="btn" id="nfc" ${spool?"":"disabled"}>Write OpenSpool NFC</button>
+          <button class="btn" id="dos" ${spool?"":"disabled"}>OpenSpool JSON</button>
         </div>
-        <pre id="preview">${esc(JSON.stringify(openSpool(m),null,2))}</pre>
+        <pre id="preview">${spool?esc(JSON.stringify(spool,null,2)):"OpenSpool preview unavailable"}</pre>
       </div>
-      <div class="prov">Source: <b>${esc(m.src)}</b>. ${m.ns>=2?`Independent sources agree ${m.niqr!=null?`within <b>${m.niqr} °C</b> on nozzle${m.biqr!=null?` / <b>${m.biqr} °C</b> on bed`:""}`:"exactly"} — use the spread as uncertainty.`:"Only one source has this material — treat as a starting point and verify a small print."}
+      <div class="prov">Sources · <b>${esc(m.src)}</b>. ${m.ns>=2?"The interquartile range (IQR) describes the middle half of reported values. A missing spread does not establish agreement.":"One source is listed for this product. Check the grade and run a small print."}
         <br><span style="display:inline-flex;gap:12px;flex-wrap:wrap;margin-top:4px">
         <a href="#" id="flagbtn">🚩 Looks wrong? Flag it</a>
         <a href="https://github.com/sunnyday-technologies/paramat/edit/main/curated.csv" target="_blank" rel="noopener">✎ Fix it (PR — add a corrected row)</a>
         <a href="https://github.com/sunnyday-technologies/paramat/issues/new?title=${encodeURIComponent("Data correction: "+m.brand+" "+m.product)}&body=${encodeURIComponent("What looks wrong (value + your source, e.g. the spool label or manufacturer page):\n\n")}" target="_blank" rel="noopener">🗨 Open an issue</a></span></div>
     </div>`;
     card.querySelectorAll(".goal button").forEach(b=>b.onclick=()=>{goal=b.dataset.g;render()});
-    document.getElementById("dos").onclick=()=>{navigator.clipboard.writeText(JSON.stringify(openSpool(m))).then(()=>toast("OpenSpool JSON copied"));telem("export_os",m)};
-    document.getElementById("nfc").onclick=()=>writeNFC(m);
-    document.getElementById("dorca").onclick=()=>{dl(slug+".orca.json",JSON.stringify(orcaProfile(m,temp),null,2),"application/json");toast("Slicer profile downloaded — import in Orca/Bambu");telem("export_orca",m)};
-    document.getElementById("saveshelf").onclick=()=>shelfAdd({name:m.brand+" "+m.product,family:m.family,brand:m.brand,noz:(m.nmin!=null&&m.nmax!=null)?[m.nmin,m.nmax]:temp,bed:m.bed,flow:m.flow,mvs:m.mvs,retr:m.retr,fan_lo:m.fan_lo,fan_hi:m.fan_hi,pa:m.pa,source:"db"});
+    if(spool)document.getElementById("dos").onclick=()=>{navigator.clipboard.writeText(JSON.stringify(spool)).then(()=>toast("OpenSpool JSON copied"));telem("export_os",m)};
+    if(spool)document.getElementById("nfc").onclick=()=>writeNFC(m);
+    if(selectable){
+      const button=document.getElementById("dorca"),state=document.getElementById("exportState");
+      const value=id=>document.getElementById(id)?.value;
+      function refresh(){
+        const n=chosenPoint(m.nmin,m.nmax,value("userNozzle"));
+        const b=chosenPoint(m.bmin,m.bmax,value("userBed"));
+        const first=chosenPoint(m.nmin,m.nmax,value("firstNozzle"));
+        const firstBed=chosenPoint(m.bmin,m.bmax,value("firstBed"));
+        const p=document.getElementById("gradeOK").checked?orcaProfile(m,n,b,value("userPlate"),first,firstBed):null;
+        button.disabled=!p;
+        state.textContent=p?`Nozzle ${n} °C · bed ${b} °C · first layer ${first} / ${firstBed} °C`:"Select a plate, enter all four values and confirm the limits.";
+        return p;
+      }
+      for(const id of ["userNozzle","userBed","firstNozzle","firstBed","userPlate","gradeOK"]){
+        document.getElementById(id)?.addEventListener("input",()=>{
+          if(id!=="gradeOK")document.getElementById("gradeOK").checked=false;
+          refresh();
+        });
+      }
+      refresh();
+      button.onclick=()=>{const p=refresh();if(p){dl(slug+(p.hot_plate_temp?"_hot":"_textured")+".orca.json",JSON.stringify(p,null,2),"application/json");telem("export_orca",m)}};
+    }
+    document.getElementById("saveshelf").onclick=()=>shelfAdd({name:m.brand+" "+m.product,family:m.family,brand:m.brand,noz:(m.nmin!=null&&m.nmax!=null)?[m.nmin,m.nmax]:temp,bed:m.bed??(m.bmin!=null&&m.bmax!=null?[m.bmin,m.bmax]:null),flow:m.flow,mvs:m.mvs,retr:m.retr,fan_lo:m.fan_lo,fan_hi:m.fan_hi,pa:m.pa,source:"db"});
     document.getElementById("flagbtn").onclick=e=>{e.preventDefault();telem("flag",m,true);
       toast("Flagged — thanks. Repeatedly-flagged materials get investigated.")};
   }
   async function writeNFC(m){
     if(!("NDEFReader"in window)){toast("Tap-to-write needs Chrome on Android (WebNFC). Use the download instead.");return}
     const os=openSpool(m);
+    if(!os){toast("Check the exact material type and nozzle range before writing.");return;}
     // Highest-liability action — show exact values, require explicit confirmation, embed provenance.
-    const ok=confirm(`Write to NFC tag:\n\n${m.brand} ${m.product} (${m.family||"?"})\nNozzle ${os.min_temp}–${os.max_temp} °C · Bed ${m.bed??"—"} °C\n\nThese are SUGGESTED consensus values, provided AS IS with no warranty. You are responsible for verifying them against the filament manufacturer's spec and your printer/hotend's rated limits — do NOT exceed them. Proceed?`);
+    const ok=confirm(`Write to NFC tag:\n\n${m.brand} ${m.product} (${m.family||"?"})\nNozzle ${os.min_temp}–${os.max_temp} °C · Bed is not written to the tag\n\nThese are source settings and ranges, provided AS IS with no warranty. You are responsible for verifying them against the filament manufacturer's spec and your printer/hotend's rated limits — do NOT exceed them. Proceed?`);
     if(!ok)return;
     try{const w=new NDEFReader();
-      const payload=Object.assign({},os,{source:"ParaMat consensus (verify before use)"});
+      const payload=Object.assign({},os,{source:"ParaMat source range (verify before use)"});
       await w.write({records:[{recordType:"mime",mediaType:"application/json",data:new TextEncoder().encode(JSON.stringify(payload))}]});
       toast("Written — verify on your printer before printing.");telem("nfc_write",m);}
     catch(e){toast("NFC write failed: "+e.message)}
