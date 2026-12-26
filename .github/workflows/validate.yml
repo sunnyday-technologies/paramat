@@ -1,0 +1,26 @@
+name: ParaMat submission checks
+on:
+  pull_request:
+    branches: [community-measurements]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+
+jobs:
+  review:
+    name: ParaMat measurement validation
+    if: github.repository == 'sunnyday-technologies/paramat' && github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - run: python3 -I -B test_trial.py
+      - name: Check the one new JSON blob
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REVIEW_READ_TOKEN: ${{ github.token }}
+        run: python3 -I -B intake.py review
