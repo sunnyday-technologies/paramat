@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.1.0",
+  "receipt_id": "example-coupon-001",
+  "recorded_at": "2026-07-24T18:30:00Z",
+  "material": {
+    "brand": "Example",
+    "product": "PLA",
+    "family": "PLA",
+    "spool_ref": "local-spool-001",
+    "catalog_revision": "operator-recorded"
+  },
+  "printer": {
+    "model": "Operator printer A",
+    "printer_ref": "local-printer-a",
+    "nozzle_diameter_mm": 0.4,
+    "nozzle_material": "hardened steel",
+    "enclosed": false
+  },
+  "job": {
+    "job_ref": "local-job-001",
+    "slicer": "OrcaSlicer",
+    "slicer_version": "operator-recorded",
+    "profile_ref": "protocol-profile-v1",
+    "geometry_class": "tensile coupon",
+    "estimated_material_g": 9
+  },
+  "settings_used": {
+    "nozzle_c": 220,
+    "bed_c": 60,
+    "chamber_c": null,
+    "layer_height_mm": 0.2,
+    "print_speed_mm_s": 120,
+    "flow_ratio": 1,
+    "fan_pct": 100,
+    "max_volumetric_speed_mm3s": 12,
+    "retraction_length_mm": 0.8,
+    "pressure_advance": 0.04
+  },
+  "material_condition": {
+    "moisture_state": "dried",
+    "drying_temp_c": 65,
+    "drying_duration_h": 6,
+    "conditioning_rh_pct": null,
+    "conditioning_duration_h": null,
+    "measured_moisture_pct": null,
+    "measurement_method": null,
+    "time_since_drying_h": 2
+  },
+  "process_context": {
+    "build_orientation": "flat",
+    "plate_part_count": 5,
+    "plate_position": "front-left",
+    "interlayer_time_s": null,
+    "actual_nozzle_c": null,
+    "actual_print_speed_mm_s": null,
+    "specimen_standard": "ASTM D638 Type I",
+    "specimen_thickness_mm": 3.21,
+    "ambient_rh_pct": 42
+  },
+  "result": {
+    "status": "success",
+    "rating": null,
+    "failure_classes": [],
+    "notes": "Illustrative numbers, not a measurement."
+  },
+  "operator_correction": null,
+  "provenance": {
+    "recommendation_source": "paramat",
+    "preflight_decision": "compatible",
+    "evidence_revision": "operator-recorded"
+  },
+  "privacy": {
+    "share_scope": "private",
+    "consent_to_share": false,
+    "retention_days": null
+  },
+  "mechanical_test": {
+    "test_type": "tensile",
+    "condition_id": "W4-I35-flat",
+    "specimen_id": "000-0001",
+    "replicate": 1,
+    "specimen_standard": "ASTM D638 Type I",
+    "width_mm": 13.02,
+    "thickness_mm": 3.21,
+    "peak_load_n": 1250,
+    "break_load_n": 1210,
+    "crosshead_mm_min": 5,
+    "specimen_mass_g": 8.4,
+    "test_temp_c": 23,
+    "test_rh_pct": 50,
+    "strain_method": "crosshead",
+    "tested_at": "2026-07-26T18:30:00Z",
+    "break_location": "in_gauge",
+    "print_structure": {
+      "walls": 4,
+      "line_width_mm": 0.45,
+      "top_layers": 4,
+      "bottom_layers": 4,
+      "infill_pct": 35,
+      "infill_pattern": "gyroid",
+      "raster_deg": 45
+    },
+    "fracture_photo": {
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "url": null,
+      "media_type": "image/jpeg"
+    }
+  }
+}
