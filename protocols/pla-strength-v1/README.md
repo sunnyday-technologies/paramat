@@ -77,6 +77,10 @@ Allowed `fate` values: `issued`, `print_failed`, `damaged`, `rejected_before_tes
 
 One filament on one printer describes that filament and that printer. Other combinations need their own runs.
 
+## Optional: long-term load
+
+The [hanging-weight test](hanging-weight/README.md) adds 42 bars and measures sag and breakage under a constant weight for six weeks.
+
 ## Share the results
 
 1. Publish the raw sheet, photos, load curves and slicer project in a repository that issues a DOI, such as Zenodo. Use CC BY 4.0.
