@@ -16,8 +16,11 @@ SEED = 20261230
 WALLS = (2, 4, 6)
 INFILL = (15, 35, 55)
 SOLID = (4, 100)
+# Top and bottom layers, each. At 0.20 mm layers and 0.45 mm lines this is as
+# thick as the walls, so flat and upright coupons are about equally solid.
+SKIN_LAYERS = {2: 5, 4: 9, 6: 14}
 PLAN = ["print_order", "job", "block", "plate_position", "specimen_id", "condition_id",
-        "orientation", "walls", "infill_pct", "replicate", "test_order"]
+        "orientation", "walls", "top_layers", "bottom_layers", "infill_pct", "replicate", "test_order"]
 RESULT = ["specimen_id", "condition_id", "fate", "printed_at", "printer_ref", "spool_lot",
           "specimen_mass_g", "width_mm", "thickness_mm", "tested_at", "test_temp_c", "test_rh_pct",
           "crosshead_mm_min", "peak_load_n", "break_load_n", "break_location",
@@ -49,7 +52,8 @@ def plan(flat_repeats=5, upright_repeats=5, seed=SEED):
                     "plate_position": position,
                     "specimen_id": specimen_id(len(rows) + 1),
                     "condition_id": f"W{walls}-I{infill}-{orientation}", "orientation": orientation,
-                    "walls": walls, "infill_pct": infill, "replicate": block,
+                    "walls": walls, "top_layers": SKIN_LAYERS[walls], "bottom_layers": SKIN_LAYERS[walls],
+                    "infill_pct": infill, "replicate": block,
                 })
     order = list(range(1, len(rows) + 1))
     rng.shuffle(order)

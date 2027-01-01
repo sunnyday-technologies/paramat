@@ -24,9 +24,13 @@ That is 10 conditions x 2 directions x 5 repeats = **100 coupons in 10 print job
 | Printer and nozzle | One printer, one 0.4 mm nozzle |
 | Line width | 0.45 mm |
 | Layer height | 0.20 mm |
-| Top and bottom layers | 4 and 4 |
+| Top and bottom layers | 5 each with 2 walls, 9 each with 4 walls, 14 each with 6 walls |
 | Infill pattern | Gyroid. Use aligned rectilinear at ±45 degrees for the 100% reference. |
 | Temperatures, speed, fan, flow | One profile. Save the slicer project file and its SHA-256. |
+
+**Why the top and bottom layers change with the walls.** Printed flat, a coupon has walls on two sides and top and bottom layers on the other two. Printed upright, it has walls on all four sides. With one fixed number of top and bottom layers, the upright coupon is more solid at the same settings, so it can look stronger than it is. These counts make the shell about equally thick on every side.
+
+The wall count in this plan therefore stands for shell thickness. A flat result shows the effect of walls and top and bottom layers together, not of walls alone.
 
 The 100% reference uses a different pattern, because gyroid is not made for 100%. Treat it as a reference point and not as the end of the infill series.
 
@@ -39,7 +43,7 @@ A standard ASTM D638 Type I section (13 x 3.2 mm) does not work here. Printed up
 | Solid share of the section at 15 / 35 / 55% infill | 2 walls | 4 walls | 6 walls |
 |---|---|---|---|
 | 13 x 3.2 mm, upright | 0.68 / 0.76 / 0.83 | 1 / 1 / 1 | 1 / 1 / 1 |
-| 12 x 8 mm, flat | 0.42 / 0.56 / 0.69 | 0.52 / 0.64 / 0.75 | 0.63 / 0.71 / 0.80 |
+| 12 x 8 mm, flat | 0.46 / 0.59 / 0.71 | 0.67 / 0.75 / 0.83 | 0.86 / 0.89 / 0.93 |
 | 12 x 8 mm, upright | 0.44 / 0.57 / 0.70 | 0.67 / 0.75 / 0.83 | 0.85 / 0.88 / 0.92 |
 
 The cost is that this is not a standard coupon. Do not compare its values directly with ISO 527 or ASTM D638 results. The shape is also untested, so print and break two upright pilots at 2 walls and 15% infill first. If they break at the shoulder or grip, change the shape before printing the set.
@@ -88,5 +92,9 @@ The [hanging-weight test](hanging-weight/README.md) adds 42 bars and measures sa
 3. Send the DOI to paramat3d@sunn3d.com. Results are reviewed before they are added to the lookup.
 
 ParaMat3D work is independently undertaken by Sunnyday Technologies. It is not sponsored, supported or endorsed by ASTM International, NIST or any other outside organization.
+
+## Changes
+
+**January 1, 2027.** Top and bottom layers now match the walls: 5, 9 or 14 instead of 4. The specimen IDs, print order and test order are the same. If you already printed with 4, keep the results and report 4 top and bottom layers.
 
 License: protocol and data CC BY 4.0, code MIT.
